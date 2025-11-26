@@ -1,0 +1,58 @@
+#include <stdio.h>
+int main() 
+{
+    float hours_worked;
+    float hourly_rate;
+    float regular_pay;
+    float overtime_pay = 0.0;
+    float weekly_salary;
+    float monthly_salary;
+    float annual_salary;
+    const int standard_hours = 48;
+    const float overtime_rate_multiplier = 1.5; 
+
+ 
+    printf("Enter the number of hours worked this week: ");
+    
+    if (scanf("%f", &hours_worked) != 1 || hours_worked < 0) 
+    {
+        printf("Invalid input for hours worked. Please enter a non-negative number.\n");
+        return 1; 
+    }
+
+    printf("Enter the hourly pay rate: ₹");
+    if (scanf("%f", &hourly_rate) != 1 || hourly_rate < 0) 
+    {
+        printf("Invalid input for hourly rate. Please enter a non-negative number.\n");
+        return 1; 
+    }
+
+    
+    if (hours_worked > standard_hours) {
+        
+        regular_pay = standard_hours * hourly_rate;
+       
+        overtime_pay = (hours_worked - standard_hours) * (hourly_rate * overtime_rate_multiplier);
+       
+        weekly_salary = regular_pay + overtime_pay;
+        monthly_salary = 4 * weekly_salary;
+        annual_salary = 12 * monthly_salary;
+    } 
+    else 
+    {
+       
+        weekly_salary = hours_worked * hourly_rate;
+        monthly_salary = 4 * weekly_salary;
+        annual_salary = 12 * monthly_salary;
+    }
+
+    
+    printf("\n--- Salary Details ---\n");
+    printf("Hours Worked: %2.f\n", hours_worked);
+    printf("Hourly Rate: ₹%2.f\n", hourly_rate);
+    printf("weekly Salary: ₹%2.f\n", weekly_salary);
+    printf("Monthly Salary: ₹%2.f\n", monthly_salary);
+     printf("Annual_Salary: ₹%2.f\n", annual_salary);
+  
+    return 0; 
+}
